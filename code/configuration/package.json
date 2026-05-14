@@ -1,0 +1,26 @@
+{
+  "name": "@this-project-lib-meta/configuration",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./src/index.ts",
+      "types": "./src/index.ts"
+    }
+  },
+  "dependencies": {
+    "@this-project-lib-meta/github": "workspace:*",
+    "effect": "catalog:",
+    "json5": "catalog:"
+  },
+  "scripts": {
+    "build": "echo 'Libraries are not built'",
+    "lint": "\"${npm_execpath}\" run lint:typedoc && \"${npm_execpath}\" run lint:eslint",
+    "lint:eslint": "TIMING=1 eslint ./src --max-warnings=0",
+    "lint:typedoc": "echo 'not yet' # \"${npm_execpath}\" run typedoc",
+    "test": "echo 'not yet' # \"${npm_execpath}\" exec vitest --project \"$(basename \"$(pwd)\")\"",
+    "typecheck": "\"${npm_execpath}\" exec tsc",
+    "typedoc": "\"${npm_execpath}\" run typedoc:prepare && typedoc",
+    "typedoc:prepare": "cp ../../typedoc.*.mjs ."
+  }
+}
